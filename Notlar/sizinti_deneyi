@@ -1,0 +1,15 @@
+===== DENEY A: Regresyon (RF), test sonuçları =====
+          Özellik seti  Test_R2  Test_RMSE
+ Temiz (kullandığımız)   0.9551     7.1465
+                 + CO2   0.9926     2.8963
+      + Güç faktörleri   0.9995     0.7461
++ CO2 + Güç faktörleri   0.9991     1.0200
+
+Ardışık iki ölçümün (15 dk arayla) tüketim korelasyonu: 0.913
+
+===== DENEY B: Bölme yöntemi x özellik (RF) =====
+             Senaryo  n_egitim  n_test  Reg_R2  Reg_RMSE  Sinif_macroF1
+     Rastgele, month     28032    7008  0.9551    7.1465         0.9679
+     Zamansal, month     29184    5856  0.9194    8.8405         0.5730
+Rastgele, kis_donemi     28032    7008  0.9326    8.7540         0.9577
+Zamansal, kis_donemi     29184    5856  0.8534   11.9204         0.8330

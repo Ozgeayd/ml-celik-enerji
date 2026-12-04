@@ -1,0 +1,80 @@
+----- Sınıflandırma çıktısı: -----------------------------------
+ANN denemesi (macro-F1):
+ katmanlar  alpha  CV_egitim_F1  CV_dogrulama_F1
+     (8,) 0.0001        0.8079           0.8040
+    (32,) 0.0001        0.8969           0.8916
+ (64, 32) 0.0001        0.9503           0.9420
+     (8,) 0.0100        0.8100           0.8060
+    (32,) 0.0100        0.9029           0.8982
+ (64, 32) 0.0100        0.9506           0.9425
+Seçilen ANN: {'model__alpha': 0.01, 'model__hidden_layer_sizes': (64, 32)}
+
+===== Baseline — TEST =====
+              precision    recall  f1-score   support
+
+  Light_Load      0.516     1.000     0.681      3615
+ Medium_Load      0.000     0.000     0.000      1939
+Maximum_Load      0.000     0.000     0.000      1454
+
+    accuracy                          0.516      7008
+   macro avg      0.172     0.333     0.227      7008
+weighted avg      0.266     0.516     0.351      7008
+
+
+===== RandomForest — TEST =====
+              precision    recall  f1-score   support
+
+  Light_Load      0.985     0.983     0.984      3615
+ Medium_Load      0.961     0.971     0.966      1939
+Maximum_Load      0.981     0.973     0.977      1454
+
+    accuracy                          0.978      7008
+   macro avg      0.976     0.976     0.976      7008
+weighted avg      0.978     0.978     0.978      7008
+
+
+===== ANN — TEST =====
+              precision    recall  f1-score   support
+
+  Light_Load      0.969     0.970     0.969      3615
+ Medium_Load      0.935     0.928     0.931      1939
+Maximum_Load      0.949     0.957     0.953      1454
+
+    accuracy                          0.955      7008
+   macro avg      0.951     0.952     0.951      7008
+weighted avg      0.955     0.955     0.955      7008
+
+
+===== SONUÇ TABLOSU (macro-F1) =====
+       Model  CV_F1  Egitim_F1  Test_F1
+    Baseline 0.2268     0.2268   0.2269
+RandomForest 0.9730     1.0000   0.9759
+         ANN 0.9425     0.9595   0.9513
+
+----------------------------------------------------------------------------------------------------------------
+----------------- Regrasyon çıktısı: --------------------------------------------------------------
+Hedef min: 0.0 | sıfır olan gözlem sayısı: 1 -> MAPE kullanılmıyor
+Seçilen Ridge alpha: {'model__alpha': 1}
+
+===== SONUÇ TABLOSU (eğitim / test) =====
+       Model CV_RMSE           MAE               MSE          RMSE             R2
+    Baseline   33.37 28.48 / 28.80 1113.89 / 1136.98 33.37 / 33.72 0.000 / -0.000
+       Ridge    9.78   6.85 / 7.05    95.57 / 100.52  9.78 / 10.03  0.914 / 0.912
+RandomForest    0.86   0.09 / 0.25       0.08 / 0.55   0.28 / 0.74  1.000 / 1.000
+
+------------------------------------------------------------------------------------------
+------------------ Kontrol güç faktörü çıktısı: ----------------------------------------
+Kontrol edilen satır: 26260
+Hesaplanan P ile gerçek Usage_kWh korelasyonu: 1.0
+Mutlak fark özeti:
+ count    26260.000
+mean         0.006
+std          0.012
+min          0.000
+25%          0.000
+50%          0.000
+75%          0.009
+max          0.207
+dtype: float64
+
+-------------------------------------------------------------------------------------------------------------

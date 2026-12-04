@@ -1,0 +1,63 @@
+-----------------Temiz Sonuçlar: ---------------------------
+--- Regrasyon: ---
+Hedef min: 0.0 | sıfır olan gözlem sayısı: 1 -> MAPE kullanılmıyor
+Seçilen Ridge alpha: {'model__alpha': 10}
+
+===== SONUÇ TABLOSU (eğitim / test) =====
+       Model CV_RMSE           MAE               MSE          RMSE             R2
+    Baseline   33.37 28.48 / 28.80 1113.89 / 1136.98 33.37 / 33.72 0.000 / -0.000
+       Ridge   13.44   9.55 / 9.85   180.34 / 190.81 13.43 / 13.81  0.838 / 0.832
+RandomForest    7.14   1.21 / 3.35      6.72 / 51.07   2.59 / 7.15  0.994 / 0.955
+
+Process finished with exit code 0
+
+------------------------------------------------------------
+--- Sınıflandırma: ---
+ANN denemesi (macro-F1):
+ katmanlar  alpha  CV_egitim_F1  CV_dogrulama_F1
+     (8,) 0.0001        0.8100           0.8089
+    (32,) 0.0001        0.8959           0.8917
+ (64, 32) 0.0001        0.9366           0.9285
+     (8,) 0.0100        0.8150           0.8143
+    (32,) 0.0100        0.9018           0.8966
+ (64, 32) 0.0100        0.9345           0.9254
+Seçilen ANN: {'model__alpha': 0.0001, 'model__hidden_layer_sizes': (64, 32)}
+
+===== Baseline — TEST =====
+              precision    recall  f1-score   support
+
+  Light_Load      0.516     1.000     0.681      3615
+ Medium_Load      0.000     0.000     0.000      1939
+Maximum_Load      0.000     0.000     0.000      1454
+
+    accuracy                          0.516      7008
+   macro avg      0.172     0.333     0.227      7008
+weighted avg      0.266     0.516     0.351      7008
+
+===== RandomForest — TEST =====
+              precision    recall  f1-score   support
+
+  Light_Load      0.975     0.972     0.974      3615
+ Medium_Load      0.950     0.960     0.955      1939
+Maximum_Load      0.979     0.972     0.975      1454
+
+    accuracy                          0.969      7008
+   macro avg      0.968     0.968     0.968      7008
+weighted avg      0.969     0.969     0.969      7008
+
+===== ANN — TEST =====
+              precision    recall  f1-score   support
+
+  Light_Load      0.954     0.954     0.954      3615
+ Medium_Load      0.884     0.919     0.901      1939
+Maximum_Load      0.950     0.899     0.924      1454
+
+    accuracy                          0.933      7008
+   macro avg      0.929     0.924     0.926      7008
+weighted avg      0.934     0.933     0.933      7008
+
+===== SONUÇ TABLOSU (macro-F1) =====
+       Model  CV_F1  Egitim_F1  Test_F1
+    Baseline 0.2268     0.2268   0.2269
+RandomForest 0.9658     0.9997   0.9679
+         ANN 0.9285     0.9306   0.9261
